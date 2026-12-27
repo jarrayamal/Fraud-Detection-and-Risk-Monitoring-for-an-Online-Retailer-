@@ -1,0 +1,20 @@
+USE master;
+GO
+
+IF DB_ID(N'DW_FraudEcommerce') IS NULL
+    CREATE DATABASE DW_FraudEcommerce;
+GO
+
+
+ALTER DATABASE DW_FraudEcommerce SET RECOVERY SIMPLE;
+GO
+
+USE DW_FraudEcommerce;
+GO
+
+IF SCHEMA_ID(N'stg') IS NULL EXEC (N'CREATE SCHEMA stg AUTHORIZATION dbo');
+IF SCHEMA_ID(N'dw')  IS NULL EXEC (N'CREATE SCHEMA dw AUTHORIZATION dbo');
+GO
+
+SELECT name AS SchemaName FROM sys.schemas WHERE name IN (N'stg', N'dw') ORDER BY name;
+GO
