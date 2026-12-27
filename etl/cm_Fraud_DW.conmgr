@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="cm_Fraud_DW"
+  DTS:DTSID="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=DW_FraudEcommerce;Provider=MSOLEDBSQL.1;Persist Security Info=False;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Fraud Detection and Risk Monitoring for an online Retailer-{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}DESKTOP-9GES9FO.DW_Fraud;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

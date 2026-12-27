@@ -1,0 +1,2507 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/8/2026 11:39:58 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-N8MGM8E"
+  DTS:CreatorName="DESKTOP-N8MGM8E\LENOVO"
+  DTS:DTSID="{81DCC62B-FCEA-4EFA-AF1B-FF7B6042018C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="07_Load_FactPurchase"
+  DTS:PackageType="5"
+  DTS:VersionBuild="62"
+  DTS:VersionGUID="{95679628-0C25-4840-B389-67A2FD82A009}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clear FactPurchase"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{001FBD76-CF7F-403A-BE36-268100F2FFF5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clear FactPurchase"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}"
+          SQLTask:SqlStatementSource="DELETE FROM dw.FactPurchase;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load FactPurchase"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{AA92B69B-9BF3-487D-8396-3003DFA167FB}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load FactPurchase"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load FactPurchase\Channel lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Channel lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DimChannel]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DimChannel]) [refTable]
+where [refTable].[Source] = ? and [refTable].[Browser] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ChannelKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Source" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Browser" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[source]};#{Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[browser]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactPurchase\Channel lookup.Connections[OleDbConnection]"
+                  connectionManagerID="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_Fraud_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactPurchase\Channel lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\Channel lookup.Inputs[Lookup Input].Columns[source]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="source"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[source]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Source</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\Channel lookup.Inputs[Lookup Input].Columns[browser]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="browser"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[browser]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Browser</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactPurchase\Channel lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Match Output].Columns[ChannelKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Match Output].Columns[ChannelKey]"
+                      name="ChannelKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ChannelKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactPurchase\Channel lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactPurchase\Channel lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactPurchase\country lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="country lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DimCountry]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DimCountry]) [refTable]
+where [refTable].[CountryName] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CountryKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CountryName" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CountryNameSource" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[country_name]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactPurchase\country lookup.Connections[OleDbConnection]"
+                  connectionManagerID="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_Fraud_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactPurchase\country lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\country lookup.Inputs[Lookup Input].Columns[country_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="country_name"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[country_name]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CountryName</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\country lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactPurchase\country lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\country lookup.Outputs[Lookup Match Output].Columns[CountryKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactPurchase\country lookup.Outputs[Lookup Match Output].Columns[CountryKey]"
+                      name="CountryKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CountryKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\country lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactPurchase\country lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\country lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactPurchase\country lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\country lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\country lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\country lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\country lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactPurchase\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactPurchase\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\Data Conversion.Inputs[Data Conversion Input].Columns[purchase_hour]"
+                      cachedDataType="i4"
+                      cachedName="purchase_hour"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_hour]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load FactPurchase\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Output].Columns[purchase_hour_byte]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Output].Columns[purchase_hour_byte]"
+                      name="purchase_hour_byte"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_hour]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load FactPurchase\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactPurchase\Data Conversion 1"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactPurchase\Data Conversion 1.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\Data Conversion 1.Inputs[Data Conversion Input].Columns[IsEarlyPurchase]"
+                      cachedDataType="i4"
+                      cachedName="IsEarlyPurchase"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[IsEarlyPurchase]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\Data Conversion 1.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load FactPurchase\Data Conversion 1.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\Data Conversion 1.Outputs[Data Conversion Output].Columns[IsEarlyPurchase_byte]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load FactPurchase\Data Conversion 1.Outputs[Data Conversion Output].Columns[IsEarlyPurchase_byte]"
+                      name="IsEarlyPurchase_byte"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[IsEarlyPurchase]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\Data Conversion 1.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load FactPurchase\Data Conversion 1.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactPurchase\date Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="date Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DimDate]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DimDate]) [refTable]
+where [refTable].[FullDate] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FullDate" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DayOfMonth" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DayOfWeekNumber" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DayName" dataType="DT_STR" length="9" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="IsWeekend" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="WeekStartDate" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="WeekOfYear" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="YearWeek" dataType="DT_STR" length="8" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="MonthNumber" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="MonthName" dataType="DT_STR" length="9" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="YearMonth" dataType="DT_STR" length="7" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CalendarQuarter" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CalendarYear" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_date]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactPurchase\date Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_Fraud_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactPurchase\date Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\date Lookup.Inputs[Lookup Input].Columns[purchase_date]"
+                      cachedDataType="dbDate"
+                      cachedName="purchase_date"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_date]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">FullDate</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactPurchase\date Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Match Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Match Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\date Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactPurchase\date Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactPurchase\date Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactPurchase\demographic lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="demographic lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DimDemographics]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DimDemographics]) [refTable]
+where [refTable].[SexCode] = ? and [refTable].[Age] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DemographicsKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SexCode" dataType="DT_STR" length="1" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="SexLabel" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Age" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AgeBand" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[sex]};#{Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[age]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactPurchase\demographic lookup.Connections[OleDbConnection]"
+                  connectionManagerID="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_Fraud_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactPurchase\demographic lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\demographic lookup.Inputs[Lookup Input].Columns[sex]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="sex"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[sex]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">SexCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\demographic lookup.Inputs[Lookup Input].Columns[age]"
+                      cachedDataType="ui1"
+                      cachedName="age"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[age]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Age</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactPurchase\demographic lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Match Output].Columns[DemographicsKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Match Output].Columns[DemographicsKey]"
+                      name="DemographicsKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DemographicsKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactPurchase\demographic lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactPurchase\demographic lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactPurchase\device Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="device Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DimDevice]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DimDevice]) [refTable]
+where [refTable].[DeviceID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DeviceKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DeviceID" dataType="DT_STR" length="13" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="AccountCount" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="IsSharedDevice" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SharingBand" dataType="DT_STR" length="25" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[device_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactPurchase\device Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_Fraud_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactPurchase\device Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\device Lookup.Inputs[Lookup Input].Columns[device_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="device_id"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[device_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DeviceID</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactPurchase\device Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Match Output].Columns[DeviceKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Match Output].Columns[DeviceKey]"
+                      name="DeviceKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DeviceKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\device Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactPurchase\device Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactPurchase\device Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactPurchase\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dw].[FactPurchase]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactPurchase\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_Fraud_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SecondsToPurchase]"
+                      cachedDataType="i4"
+                      cachedName="SecondsToPurchase"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SecondsToPurchase]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[SecondsToPurchase]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IsEarlyPurchase]"
+                      cachedDataType="i4"
+                      cachedName="IsEarlyPurchase"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsEarlyPurchase]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[IsEarlyPurchase]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Match Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TimeKey]"
+                      cachedDataType="i4"
+                      cachedName="TimeKey"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TimeKey]"
+                      lineageId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Match Output].Columns[TimeKey]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DeviceKey]"
+                      cachedDataType="i4"
+                      cachedName="DeviceKey"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DeviceKey]"
+                      lineageId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Match Output].Columns[DeviceKey]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CountryKey]"
+                      cachedDataType="i4"
+                      cachedName="CountryKey"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountryKey]"
+                      lineageId="Package\Load FactPurchase\country lookup.Outputs[Lookup Match Output].Columns[CountryKey]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ChannelKey]"
+                      cachedDataType="i4"
+                      cachedName="ChannelKey"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ChannelKey]"
+                      lineageId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Match Output].Columns[ChannelKey]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DemographicsKey]"
+                      cachedDataType="i4"
+                      cachedName="DemographicsKey"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DemographicsKey]"
+                      lineageId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Match Output].Columns[DemographicsKey]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[user_id]"
+                      cachedDataType="i4"
+                      cachedName="user_id"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UserID]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[user_id]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[purchase_value]"
+                      cachedDataType="numeric"
+                      cachedName="purchase_value"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PurchaseValue]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_value]" />
+                    <inputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IsFraud]"
+                      cachedDataType="ui1"
+                      cachedName="IsFraud"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsFraud]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[IsFraud]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PurchaseKey]"
+                      dataType="i4"
+                      name="PurchaseKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TimeKey]"
+                      dataType="i4"
+                      name="TimeKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DeviceKey]"
+                      dataType="i4"
+                      name="DeviceKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountryKey]"
+                      dataType="i4"
+                      name="CountryKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ChannelKey]"
+                      dataType="i4"
+                      name="ChannelKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DemographicsKey]"
+                      dataType="i4"
+                      name="DemographicsKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UserID]"
+                      dataType="i4"
+                      name="UserID" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PurchaseValue]"
+                      dataType="numeric"
+                      name="PurchaseValue"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsFraud]"
+                      dataType="ui1"
+                      name="IsFraud" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsEarlyPurchase]"
+                      dataType="ui1"
+                      name="IsEarlyPurchase" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SecondsToPurchase]"
+                      dataType="i4"
+                      name="SecondsToPurchase" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactPurchase\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH PurchaseRows AS (
+    SELECT
+        TRY_CONVERT(INT, user_id) AS user_id,
+        TRY_CONVERT(DATETIME2(0), signup_time) AS signup_time,
+        TRY_CONVERT(DATETIME2(0), purchase_time) AS purchase_time,
+        TRY_CONVERT(DECIMAL(10,2), purchase_value) AS purchase_value,
+        LTRIM(RTRIM(device_id)) AS device_id,
+        LTRIM(RTRIM(source)) AS source,
+        CASE
+            WHEN UPPER(LTRIM(RTRIM(browser))) = 'IE'
+                THEN 'Internet Explorer'
+            ELSE LTRIM(RTRIM(browser))
+        END AS browser,
+        UPPER(LTRIM(RTRIM(sex))) AS sex,
+        TRY_CONVERT(TINYINT, age) AS age,
+        TRY_CONVERT(TINYINT, [class]) AS IsFraud,
+        TRY_CONVERT(
+            BIGINT,
+            FLOOR(TRY_CONVERT(FLOAT, ip_address))
+        ) AS ip_integer
+    FROM stg.Fraud_Data
+)
+SELECT
+    p.user_id,
+    p.signup_time,
+    p.purchase_time,
+    p.purchase_value,
+    p.device_id,
+    p.source,
+    p.browser,
+    p.sex,
+    p.age,
+    p.IsFraud,
+    CAST(p.purchase_time AS DATE) AS purchase_date,
+    DATEPART(HOUR, p.purchase_time) AS purchase_hour,
+    DATEDIFF(SECOND, p.signup_time, p.purchase_time) AS SecondsToPurchase,
+    CASE
+        WHEN DATEDIFF(SECOND, p.signup_time, p.purchase_time) &lt;= 3600
+            THEN 1
+        ELSE 0
+    END AS IsEarlyPurchase,
+    CAST(
+        COALESCE(m.StandardCountryName, r.source_country, 'Unknown')
+        AS VARCHAR(100)
+    ) AS country_name
+FROM PurchaseRows AS p
+OUTER APPLY (
+    SELECT TOP (1)
+        CASE
+            WHEN upper_ip &gt;= p.ip_integer THEN source_country
+            ELSE NULL
+        END AS source_country
+    FROM stg.IPRanges_Optimized
+    WHERE lower_ip &lt;= p.ip_integer
+    ORDER BY lower_ip DESC
+) AS r
+LEFT JOIN stg.CountryNameMapping AS m
+    ON m.SourceCountryName = r.source_country;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactPurchase\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_Fraud_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[user_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[user_id]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[user_id]"
+                      name="user_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[signup_time]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[signup_time]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[signup_time]"
+                      name="signup_time"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_time]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[purchase_time]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_time]"
+                      name="purchase_time"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_value]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[purchase_value]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_value]"
+                      name="purchase_value"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[device_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[device_id]"
+                      length="50"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[device_id]"
+                      name="device_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[source]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[source]"
+                      length="50"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[source]"
+                      name="source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[browser]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[browser]"
+                      length="50"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[browser]"
+                      name="browser"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[sex]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[sex]"
+                      length="50"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[sex]"
+                      name="sex"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[age]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[age]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[age]"
+                      name="age"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[purchase_date]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_date]"
+                      name="purchase_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_hour]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[purchase_hour]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[purchase_hour]"
+                      name="purchase_hour"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[SecondsToPurchase]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SecondsToPurchase]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[SecondsToPurchase]"
+                      name="SecondsToPurchase"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[IsEarlyPurchase]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IsEarlyPurchase]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[IsEarlyPurchase]"
+                      name="IsEarlyPurchase"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[country_name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[country_name]"
+                      length="100"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[country_name]"
+                      name="country_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[IsFraud]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IsFraud]"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].Columns[IsFraud]"
+                      name="IsFraud"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[user_id]"
+                      dataType="i4"
+                      name="user_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[signup_time]"
+                      dataType="dbTimeStamp2"
+                      name="signup_time" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[purchase_time]"
+                      dataType="dbTimeStamp2"
+                      name="purchase_time" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[purchase_value]"
+                      dataType="numeric"
+                      name="purchase_value"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[device_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="device_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[source]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="source" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[browser]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="browser" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[sex]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="sex" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[age]"
+                      dataType="ui1"
+                      name="age" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[purchase_date]"
+                      dataType="dbDate"
+                      name="purchase_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[purchase_hour]"
+                      dataType="i4"
+                      name="purchase_hour" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SecondsToPurchase]"
+                      dataType="i4"
+                      name="SecondsToPurchase" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IsEarlyPurchase]"
+                      dataType="i4"
+                      name="IsEarlyPurchase" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[country_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="country_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IsFraud]"
+                      dataType="ui1"
+                      name="IsFraud" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[user_id]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[user_id]"
+                      name="user_id" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[signup_time]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[signup_time]"
+                      name="signup_time" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[purchase_time]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[purchase_time]"
+                      name="purchase_time" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[purchase_value]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[purchase_value]"
+                      name="purchase_value"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[device_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[device_id]"
+                      name="device_id" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[source]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[source]"
+                      name="source" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[browser]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[browser]"
+                      name="browser" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[sex]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[sex]"
+                      name="sex" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[age]"
+                      dataType="ui1"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[age]"
+                      name="age" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IsFraud]"
+                      dataType="ui1"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IsFraud]"
+                      name="IsFraud" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[purchase_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[purchase_date]"
+                      name="purchase_date" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[purchase_hour]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[purchase_hour]"
+                      name="purchase_hour" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SecondsToPurchase]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SecondsToPurchase]"
+                      name="SecondsToPurchase" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IsEarlyPurchase]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IsEarlyPurchase]"
+                      name="IsEarlyPurchase" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[country_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[country_name]"
+                      name="country_name" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactPurchase\time Lookup 1"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="time Lookup 1"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DimTime]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DimTime]) [refTable]
+where [refTable].[HourOfDay] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="TimeKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="HourOfDay" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="HourLabel" dataType="DT_STR" length="7" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="DayPart" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="DayPartOrder" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Output].Columns[purchase_hour_byte]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactPurchase\time Lookup 1.Connections[OleDbConnection]"
+                  connectionManagerID="{176FCEB3-9C19-42F9-8F7A-6B0369B457B2}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_Fraud_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactPurchase\time Lookup 1.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactPurchase\time Lookup 1.Inputs[Lookup Input].Columns[purchase_hour_byte]"
+                      cachedDataType="ui1"
+                      cachedName="purchase_hour_byte"
+                      lineageId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Output].Columns[purchase_hour_byte]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">HourOfDay</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactPurchase\time Lookup 1.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Match Output].Columns[TimeKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Match Output].Columns[TimeKey]"
+                      name="TimeKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">TimeKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactPurchase\time Lookup 1.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactPurchase\time Lookup 1.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load FactPurchase.Paths[Data Conversion Output]"
+              endId="Package\Load FactPurchase\time Lookup 1.Inputs[Lookup Input]"
+              name="Data Conversion Output"
+              startId="Package\Load FactPurchase\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load FactPurchase.Paths[Data Conversion Output1]"
+              endId="Package\Load FactPurchase\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Load FactPurchase\Data Conversion 1.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load FactPurchase.Paths[Lookup Match Output]"
+              endId="Package\Load FactPurchase\Data Conversion.Inputs[Data Conversion Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactPurchase\date Lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactPurchase.Paths[Lookup Match Output1]"
+              endId="Package\Load FactPurchase\device Lookup.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactPurchase\time Lookup 1.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactPurchase.Paths[Lookup Match Output2]"
+              endId="Package\Load FactPurchase\country lookup.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactPurchase\device Lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactPurchase.Paths[Lookup Match Output3]"
+              endId="Package\Load FactPurchase\Channel lookup.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactPurchase\country lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactPurchase.Paths[Lookup Match Output4]"
+              endId="Package\Load FactPurchase\demographic lookup.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactPurchase\Channel lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactPurchase.Paths[Lookup Match Output5]"
+              endId="Package\Load FactPurchase\Data Conversion 1.Inputs[Data Conversion Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactPurchase\demographic lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactPurchase.Paths[OLE DB Source Output]"
+              endId="Package\Load FactPurchase\date Lookup.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load FactPurchase\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{8980050D-C917-4C2C-A4A1-2FB4435F0258}"
+      DTS:From="Package\Clear FactPurchase"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load FactPurchase" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Clear FactPurchase"
+          TopLeft="206.666655374898,119.599999168317" />
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Load FactPurchase"
+          TopLeft="215.83332154072,266.066664816472" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="291.866655374898,161.199999168317">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.36666616582198,104.866665648155"
+              Start="0,0"
+              End="8.36666616582198,97.3666656481549">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,48.4333328240775" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,48.4333328240775"
+                    Point2="0,52.4333328240775"
+                    Point3="4,52.4333328240775" />
+                  <mssgle:LineSegment
+                    End="4.36666616582198,52.4333328240775" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.36666616582198,52.4333328240775"
+                    Point2="8.36666616582198,52.4333328240775"
+                    Point3="8.36666616582198,56.4333328240775" />
+                  <mssgle:LineSegment
+                    End="8.36666616582198,97.3666656481549" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="next"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="51.2,40"
+          Id="bc1ac0b1-86a3-4dd2-a3d4-90e421d33468"
+          TopLeft="4.66666671219799,4.63333333936003" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load FactPurchase">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\Load FactPurchase\demographic lookup"
+          TopLeft="172.133329872953,402.999997197588" />
+        <NodeLayout
+          Size="164,41.6"
+          Id="Package\Load FactPurchase\Data Conversion 1"
+          TopLeft="465.833307881323,340.799997830391" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\Load FactPurchase\country lookup"
+          TopLeft="540.333308837481,260.866664852633" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\Load FactPurchase\device Lookup"
+          TopLeft="468.833309247263,155.999998915196" />
+        <NodeLayout
+          Size="143.2,41.6"
+          Id="Package\Load FactPurchase\time Lookup 1"
+          TopLeft="219.99998797973,175.066665449275" />
+        <NodeLayout
+          Size="135.2,41.6"
+          Id="Package\Load FactPurchase\date Lookup"
+          TopLeft="102.499994399647,97.9333326523172" />
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Load FactPurchase\OLE DB Source"
+          TopLeft="348.33331430124,79.7333327788777" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\Load FactPurchase\Data Conversion"
+          TopLeft="0,214.933331838714" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Load FactPurchase\Channel lookup"
+          TopLeft="201.499994672835,261.733331513272" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Load FactPurchase\OLE DB Destination"
+          TopLeft="471.666640895937,450.266665087673" />
+        <EdgeLayout
+          Id="Package\Load FactPurchase.Paths[OLE DB Source Output]"
+          TopLeft="348.33331430124,100.533332778878">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-110.633319901593,18.1999998734395"
+              Start="0,0"
+              End="-103.133319901593,18.1999998734395">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-51.3166599507965,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-51.3166599507965,0"
+                    Point2="-55.3166599507965,0"
+                    Point3="-55.3166599507965,4" />
+                  <mssgle:LineSegment
+                    End="-55.3166599507965,14.1999998734395" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-55.3166599507965,14.1999998734395"
+                    Point2="-55.3166599507965,18.1999998734395"
+                    Point3="-59.3166599507965,18.1999998734395" />
+                  <mssgle:LineSegment
+                    End="-103.133319901593,18.1999998734395" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactPurchase.Paths[Lookup Match Output5]"
+          TopLeft="344.133329872953,423.799997197588">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="121.699978008371,-62.1999993671971"
+              Start="0,0"
+              End="114.199978008371,-62.1999993671971">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="56.8499890041853,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="56.8499890041853,0"
+                    Point2="60.8499890041853,0"
+                    Point3="60.8499890041853,-4" />
+                  <mssgle:LineSegment
+                    End="60.8499890041853,-58.1999993671971" />
+                  <mssgle:CubicBezierSegment
+                    Point1="60.8499890041853,-58.1999993671971"
+                    Point2="60.8499890041853,-62.1999993671971"
+                    Point3="64.8499890041853,-62.1999993671971" />
+                  <mssgle:LineSegment
+                    End="114.199978008371,-62.1999993671971" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="12.6586022854353,1,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactPurchase.Paths[Lookup Match Output4]"
+          TopLeft="276.699994672835,303.333331513272">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-18.5666647998821,99.666665684316"
+              Start="0,0"
+              End="-18.5666647998821,92.166665684316">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.833332842158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,45.833332842158"
+                    Point2="0,49.833332842158"
+                    Point3="-4,49.833332842158" />
+                  <mssgle:LineSegment
+                    End="-14.5666647998821,49.833332842158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-14.5666647998821,49.833332842158"
+                    Point2="-18.5666647998821,49.833332842158"
+                    Point3="-18.5666647998821,53.833332842158" />
+                  <mssgle:LineSegment
+                    End="-18.5666647998821,92.166665684316" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-57.4747191186911,54.833332842158,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactPurchase.Paths[Lookup Match Output3]"
+          TopLeft="540.333308837481,282.099998182953">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-188.433314164646,0"
+              Start="0,0"
+              End="-180.933314164646,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-180.933314164646,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-138.658043801073,5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactPurchase.Paths[Lookup Match Output2]"
+          TopLeft="541.633309247263,197.599998915196">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="71.4999995902176,63.2666659374371"
+              Start="0,0"
+              End="71.4999995902176,55.7666659374371">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.6333329687185" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.6333329687185"
+                    Point2="0,31.6333329687185"
+                    Point3="4,31.6333329687185" />
+                  <mssgle:LineSegment
+                    End="67.4999995902176,31.6333329687185" />
+                  <mssgle:CubicBezierSegment
+                    Point1="67.4999995902176,31.6333329687185"
+                    Point2="71.4999995902176,31.6333329687185"
+                    Point3="71.4999995902176,35.6333329687185" />
+                  <mssgle:LineSegment
+                    End="71.4999995902176,55.7666659374371" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-12.4413869236412,36.6333329687185,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactPurchase.Paths[Lookup Match Output1]"
+          TopLeft="363.19998797973,195.866665449275">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="105.633321267533,-19.0666665340794"
+              Start="0,0"
+              End="98.1333212675327,-19.0666665340794">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="48.8166606337663,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="48.8166606337663,0"
+                    Point2="52.8166606337663,0"
+                    Point3="52.8166606337663,-4" />
+                  <mssgle:LineSegment
+                    End="52.8166606337663,-15.0666665340794" />
+                  <mssgle:CubicBezierSegment
+                    Point1="52.8166606337663,-15.0666665340794"
+                    Point2="52.8166606337663,-19.0666665340794"
+                    Point3="56.8166606337663,-19.0666665340794" />
+                  <mssgle:LineSegment
+                    End="98.1333212675327,-19.0666665340794" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="4.62527391501629,1,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactPurchase.Paths[Lookup Match Output]"
+          TopLeft="170.099994399647,139.533332652317">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-92.0999943996472,75.3999991863967"
+              Start="0,0"
+              End="-92.0999943996472,67.8999991863967">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.6999995931984" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.6999995931984"
+                    Point2="0,37.6999995931984"
+                    Point3="-4,37.6999995931984" />
+                  <mssgle:LineSegment
+                    End="-88.0999943996472,37.6999995931984" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-88.0999943996472,37.6999995931984"
+                    Point2="-92.0999943996472,37.6999995931984"
+                    Point3="-92.0999943996472,41.6999995931984" />
+                  <mssgle:LineSegment
+                    End="-92.0999943996472,67.8999991863967" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-94.2413839185736,42.6999995931984,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactPurchase.Paths[Data Conversion Output1]"
+          TopLeft="547.833307881323,382.399997830391">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.43333301461405,67.866667257282"
+              Start="0,0"
+              End="9.43333301461405,60.366667257282">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.933333628641" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.933333628641"
+                    Point2="0,33.933333628641"
+                    Point3="4,33.933333628641" />
+                  <mssgle:LineSegment
+                    End="5.43333301461405,33.933333628641" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.43333301461405,33.933333628641"
+                    Point2="9.43333301461405,33.933333628641"
+                    Point3="9.43333301461405,37.933333628641" />
+                  <mssgle:LineSegment
+                    End="9.43333301461405,60.366667257282" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactPurchase.Paths[Data Conversion Output]"
+          TopLeft="156,235.733331838714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="63.9999879797305,-39.8666663894389"
+              Start="0,0"
+              End="56.4999879797305,-39.8666663894389">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="27.9999939898652,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="27.9999939898652,0"
+                    Point2="31.9999939898652,0"
+                    Point3="31.9999939898652,-4" />
+                  <mssgle:LineSegment
+                    End="31.9999939898652,-35.8666663894389" />
+                  <mssgle:CubicBezierSegment
+                    Point1="31.9999939898652,-35.8666663894389"
+                    Point2="31.9999939898652,-39.8666663894389"
+                    Point3="35.9999939898652,-39.8666663894389" />
+                  <mssgle:LineSegment
+                    End="56.4999879797305,-39.8666663894389" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactPurchase\demographic lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DimDemographics]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactPurchase\country lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DimCountry]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactPurchase\device Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DimDevice]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactPurchase\time Lookup 1">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DimTime]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactPurchase\date Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DimDate]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactPurchase\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactPurchase\Channel lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DimChannel]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactPurchase\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
